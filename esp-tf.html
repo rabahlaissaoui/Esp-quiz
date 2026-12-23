@@ -1,0 +1,501 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Medical English Quiz - 20 True/False</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    background:#e9f2fa;
+    font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+    color:#1e3a5f;
+  }
+  .card{
+    background:#fff;
+    border-radius:32px;
+    padding:36px 34px 30px;
+    max-width:720px;
+    width:100%;
+    box-shadow:0 20px 60px rgba(30,77,124,.15);
+  }
+  h1{
+    font-size:1.55rem;
+    font-weight:800;
+    text-align:center;
+    color:#1e4d7c;
+    margin-bottom:6px;
+  }
+  .sub{
+    text-align:center;
+    color:#6b8bab;
+    font-size:.9rem;
+    margin-bottom:22px;
+  }
+  .toprow{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:10px;
+  }
+  .pills{display:flex;gap:8px}
+  .pill{
+    font-size:.72rem;
+    font-weight:700;
+    letter-spacing:.8px;
+    text-transform:uppercase;
+    padding:6px 14px;
+    border-radius:50px;
+    background:#e9f2fa;
+    color:#1e4d7c;
+  }
+  .pill.score{background:#e3f4ec;color:#2e8b57}
+  .bar{
+    height:10px;
+    background:#dbe8f5;
+    border-radius:50px;
+    overflow:hidden;
+    margin-bottom:24px;
+  }
+  .barfill{
+    height:100%;
+    width:0%;
+    background:linear-gradient(90deg,#1e6fb8,#5eead4);
+    border-radius:50px;
+    transition:width .35s ease;
+  }
+  .qtext{
+    font-size:1.08rem;
+    font-weight:700;
+    line-height:1.5;
+    margin-bottom:20px;
+    color:#12304f;
+  }
+  .options{display:flex;flex-direction:column;gap:12px}
+  .opt{
+    display:block;
+    width:100%;
+    text-align:left;
+    background:#f4f9ff;
+    border:2px solid #d6e6f5;
+    border-radius:50px;
+    padding:15px 22px;
+    font-size:.98rem;
+    font-family:inherit;
+    color:#1e3a5f;
+    cursor:pointer;
+    box-shadow:0 5px 0 #d6e6f5;
+    transition:transform .12s ease,box-shadow .12s ease,background .2s ease,border-color .2s ease;
+    line-height:1.4;
+  }
+  .opt:hover:not(:disabled){
+    background:#eaf4ff;
+    border-color:#9cc6ea;
+  }
+  .opt:active:not(:disabled){
+    transform:translateY(4px);
+    box-shadow:0 1px 0 #d6e6f5;
+  }
+  .opt:disabled{cursor:default}
+  .opt.correct{
+    background:#e3f4ec;
+    border-color:#2e8b57;
+    box-shadow:0 5px 0 #bfe3d0;
+    color:#1c5e39;
+    font-weight:700;
+  }
+  .opt.wrong{
+    background:#fdecec;
+    border-color:#c0392b;
+    box-shadow:0 5px 0 #f2c9c4;
+    color:#8e2a20;
+    font-weight:700;
+  }
+  .opt.dim{opacity:.62}
+  .feedback{
+    display:none;
+    margin-top:20px;
+    padding:16px 20px;
+    border-radius:18px;
+    font-size:.94rem;
+    line-height:1.55;
+  }
+  .feedback.show{display:block}
+  .feedback.ok{background:#e3f4ec;border:1px solid #b5dfc6;color:#1c5e39}
+  .feedback.no{background:#fdecec;border:1px solid #f0c2bc;color:#8e2a20}
+  .feedback strong{display:block;margin-bottom:4px}
+  .nextwrap{display:none;margin-top:20px}
+  .nextwrap.show{display:block}
+  .btn{display:block;background:#1e4d7c;border:none;color:#fff;font-size:1.05rem;
+       font-weight:700;padding:16px 26px;border-radius:50px;width:100%;
+       cursor:pointer;box-shadow:0 8px 0 #0b2a44;margin-top:16px;
+       font-family:inherit;text-align:center;text-decoration:none}
+  .btn:active{transform:translateY(5px);box-shadow:0 3px 0 #0b2a44}
+  .btn.green{background:#2e8b57;box-shadow:0 8px 0 #1c5e39}
+  .btn.green:active{box-shadow:0 3px 0 #1c5e39}
+  .btn.back{background:#fff;color:#1e4d7c;border:3px solid #c2d9f0;
+            box-shadow:0 8px 0 #d9e6f2}
+  .btn.back:active{transform:translateY(5px);box-shadow:0 3px 0 #d9e6f2}
+  .final{display:none;text-align:center}
+  .final.show{display:block}
+  .final h2{
+    font-size:1.5rem;
+    color:#1e4d7c;
+    margin-bottom:10px;
+  }
+  .scorebig{
+    font-size:2.6rem;
+    font-weight:800;
+    color:#1e6fb8;
+    margin:6px 0 4px;
+  }
+  .pctline{
+    color:#4a6c8f;
+    font-size:1rem;
+    margin-bottom:18px;
+  }
+  .advice{
+    background:#f0f7ff;
+    border:1px solid #d3e5f6;
+    border-radius:16px;
+    padding:14px 18px;
+    font-size:.95rem;
+    color:#1e4d7c;
+    margin-bottom:22px;
+  }
+  .review{
+    text-align:left;
+    margin-bottom:8px;
+  }
+  .review h3{
+    font-size:1rem;
+    color:#1e4d7c;
+    margin-bottom:12px;
+    text-transform:uppercase;
+    letter-spacing:.8px;
+  }
+  .revitem{
+    background:#f7fbff;
+    border:1px solid #dbe8f5;
+    border-radius:14px;
+    padding:14px 16px;
+    margin-bottom:10px;
+    font-size:.88rem;
+    line-height:1.5;
+  }
+  .revitem .q{font-weight:700;color:#12304f;margin-bottom:6px}
+  .revitem .ans{color:#8e2a20}
+  .revitem .cor{color:#1c5e39;font-weight:700}
+  .revitem .why{color:#4a6c8f;margin-top:6px}
+  .perfect{
+    background:#e3f4ec;
+    border:1px solid #b5dfc6;
+    color:#1c5e39;
+    border-radius:16px;
+    padding:14px 18px;
+    font-size:.95rem;
+    margin-bottom:18px;
+  }
+  @media (max-width:600px){
+    .card{padding:26px 18px 22px;border-radius:24px}
+    h1{font-size:1.25rem}
+    .qtext{font-size:1rem}
+    .opt{font-size:.92rem;padding:13px 18px}
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <div id="quizScreen">
+    <h1>Medical English Quiz - 20 True/False</h1>
+    <p class="sub">Decide whether each statement is true or false. Instant feedback follows each answer.</p>
+    <div class="toprow">
+      <div class="pills">
+        <span class="pill" id="qPill">Question 1 / 20</span>
+        <span class="pill score" id="sPill">Score 0</span>
+      </div>
+    </div>
+    <div class="bar"><div class="barfill" id="barfill"></div></div>
+    <div class="qtext" id="qtext"></div>
+    <div class="options" id="options"></div>
+    <div class="feedback" id="feedback"></div>
+    <div class="nextwrap" id="nextwrap">
+      <button class="btn" id="nextBtn" type="button">Next question</button>
+    </div>
+  </div>
+
+  <div class="final" id="finalScreen">
+    <h2>Quiz complete</h2>
+    <div class="scorebig" id="finalScore"></div>
+    <div class="pctline" id="finalPct"></div>
+    <div class="advice" id="finalAdvice"></div>
+    <div class="review" id="reviewBox"></div>
+    <button class="btn green" id="restartBtn" type="button">Try again</button>
+    <button class="btn back" id="backBtn" type="button">Back to quizzes</button>
+  </div>
+</div>
+
+<script>
+var QUESTIONS = [
+  {
+    q: "The suffix -ectomy names a surgical removal, while -otomy names an incision into an organ.",
+    options: ["True", "False"],
+    answer: 0,
+    why: "-ectomy means surgical removal, while -otomy means cutting into tissue or an organ, usually closed afterward."
+  },
+  {
+    q: "The suffix -ostomy refers to surgical removal of an organ.",
+    options: ["True", "False"],
+    answer: 1,
+    why: "-ostomy means creating an opening, not removal; -ectomy is the suffix for removal."
+  },
+  {
+    q: "Hyperplasia refers to an increase in the number of cells, whereas hypertrophy refers to an increase in cell size.",
+    options: ["True", "False"],
+    answer: 0,
+    why: "Hyperplasia is more normal cells, and hypertrophy is bigger cells."
+  },
+  {
+    q: "Hyperplasia and hypertrophy both describe an increase in the number of cells.",
+    options: ["True", "False"],
+    answer: 1,
+    why: "Hyperplasia is more cells, but hypertrophy is an increase in cell size, not cell number."
+  },
+  {
+    q: "Metaplasia is the replacement of one mature cell type by another, as in Barrett's esophagus.",
+    options: ["True", "False"],
+    answer: 0,
+    why: "Metaplasia means a mature cell type is replaced by another, a change seen in Barrett's esophagus."
+  },
+  {
+    q: "Dysplasia describes a benign increase in the number of normal cells.",
+    options: ["True", "False"],
+    answer: 1,
+    why: "Dysplasia means abnormal or precancerous cells, while hyperplasia is an increase in normal cells."
+  },
+  {
+    q: "Orthopnea means breathing is worse when lying flat.",
+    options: ["True", "False"],
+    answer: 0,
+    why: "Orthopnea is difficulty breathing that worsens in the flat position."
+  },
+  {
+    q: "Platypnea means breathing is worse when lying flat, similar to orthopnea.",
+    options: ["True", "False"],
+    answer: 1,
+    why: "Platypnea means breathing worsens upright; orthopnea means it worsens when flat."
+  },
+  {
+    q: "Nyctalopia means night blindness, whereas hemeralopia means day blindness.",
+    options: ["True", "False"],
+    answer: 0,
+    why: "Nyctalopia is night blindness, and hemeralopia is day blindness."
+  },
+  {
+    q: "Hemeralopia means night blindness.",
+    options: ["True", "False"],
+    answer: 1,
+    why: "Hemeralopia means day blindness; nyctalopia is night blindness."
+  },
+  {
+    q: "Ili/o refers to the hip bone, while ile/o refers to the ileum.",
+    options: ["True", "False"],
+    answer: 0,
+    why: "Ili/o means hip bone, and ile/o means ileum; they are distinct roots."
+  },
+  {
+    q: "Ile/o refers to the hip bone, and ili/o refers to the ileum.",
+    options: ["True", "False"],
+    answer: 1,
+    why: "The roots are reversed: ili/o is hip bone, and ile/o is ileum."
+  },
+  {
+    q: "Osteomalacia means bone softening, while osteosclerosis means bone hardening.",
+    options: ["True", "False"],
+    answer: 0,
+    why: "-malacia means softening and -sclerosis means hardening, so these bone terms are correctly paired."
+  },
+  {
+    q: "Osteomalacia means bone hardening.",
+    options: ["True", "False"],
+    answer: 1,
+    why: "Osteomalacia is bone softening; osteosclerosis is bone hardening."
+  },
+  {
+    q: "The combining vowel 'o' is usually kept between two roots or before a consonant.",
+    options: ["True", "False"],
+    answer: 0,
+    why: "The linking vowel 'o' is kept between roots or before a consonant and dropped before a vowel."
+  },
+  {
+    q: "In 'gastr/o + -itis', the combining vowel 'o' is kept, producing 'gastritis'.",
+    options: ["True", "False"],
+    answer: 1,
+    why: "The 'o' is dropped before the vowel -itis, giving gastritis."
+  },
+  {
+    q: "The suffix -itis is always inflammatory, but the cornea is an exception that can inflame despite being avascular.",
+    options: ["True", "False"],
+    answer: 0,
+    why: "-itis is always inflammatory; the cornea is avascular but can still inflame, as in keratitis."
+  },
+  {
+    q: "The suffix -itis never applies to the cornea because the cornea has no blood vessels.",
+    options: ["True", "False"],
+    answer: 1,
+    why: "The cornea is avascular but is an exception that can inflame, as in keratitis."
+  },
+  {
+    q: "Atherosclerosis specifically refers to lipid plaques in large arteries, while arteriosclerosis is the broader term.",
+    options: ["True", "False"],
+    answer: 0,
+    why: "Atherosclerosis is lipid plaque in large arteries; arteriosclerosis is the umbrella term."
+  },
+  {
+    q: "Arteriosclerosis is the specific term for lipid plaques in large arteries, while atherosclerosis is the broader term.",
+    options: ["True", "False"],
+    answer: 1,
+    why: "The terms are reversed: atherosclerosis is the specific lipid-plaque term, and arteriosclerosis is the broader category."
+  }
+];
+
+var current = 0;
+var score = 0;
+var wrongAnswers = [];
+var answered = false;
+
+var qtext = document.getElementById('qtext');
+var optionsBox = document.getElementById('options');
+var feedback = document.getElementById('feedback');
+var nextwrap = document.getElementById('nextwrap');
+var nextBtn = document.getElementById('nextBtn');
+var qPill = document.getElementById('qPill');
+var sPill = document.getElementById('sPill');
+var barfill = document.getElementById('barfill');
+var quizScreen = document.getElementById('quizScreen');
+var finalScreen = document.getElementById('finalScreen');
+var finalScore = document.getElementById('finalScore');
+var finalPct = document.getElementById('finalPct');
+var finalAdvice = document.getElementById('finalAdvice');
+var reviewBox = document.getElementById('reviewBox');
+
+function renderQuestion(){
+  answered = false;
+  var q = QUESTIONS[current];
+  qPill.textContent = 'Question ' + (current + 1) + ' / ' + QUESTIONS.length;
+  sPill.textContent = 'Score ' + score;
+  barfill.style.width = ((current) / QUESTIONS.length * 100) + '%';
+  qtext.textContent = q.q;
+  optionsBox.innerHTML = '';
+  feedback.className = 'feedback';
+  feedback.innerHTML = '';
+  nextwrap.className = 'nextwrap';
+  nextBtn.textContent = (current === QUESTIONS.length - 1) ? 'See results' : 'Next question';
+
+  q.options.forEach(function(opt, idx){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'opt';
+    b.textContent = opt;
+    b.addEventListener('click', function(){ choose(idx); });
+    optionsBox.appendChild(b);
+  });
+}
+
+function choose(idx){
+  if(answered) return;
+  answered = true;
+  var q = QUESTIONS[current];
+  var buttons = optionsBox.querySelectorAll('.opt');
+  buttons.forEach(function(b){ b.disabled = true; });
+
+  var correctIdx = q.answer;
+  buttons[correctIdx].classList.add('correct');
+  if(idx !== correctIdx){
+    buttons[idx].classList.add('wrong');
+    wrongAnswers.push({
+      q: q.q,
+      user: q.options[idx],
+      correct: q.options[correctIdx],
+      why: q.why
+    });
+  } else {
+    score++;
+  }
+  buttons.forEach(function(b, i){
+    if(i !== correctIdx && i !== idx) b.classList.add('dim');
+  });
+
+  sPill.textContent = 'Score ' + score;
+  barfill.style.width = ((current + 1) / QUESTIONS.length * 100) + '%';
+
+  feedback.className = 'feedback show ' + (idx === correctIdx ? 'ok' : 'no');
+  feedback.innerHTML = '<strong>' + (idx === correctIdx ? 'Correct.' : 'Incorrect.') + '</strong>' + q.why;
+
+  nextwrap.className = 'nextwrap show';
+}
+
+nextBtn.addEventListener('click', function(){
+  if(current < QUESTIONS.length - 1){
+    current++;
+    renderQuestion();
+  } else {
+    showFinal();
+  }
+});
+
+function showFinal(){
+  quizScreen.style.display = 'none';
+  finalScreen.className = 'final show';
+  var total = QUESTIONS.length;
+  var pct = Math.round(score / total * 100);
+  finalScore.textContent = score + ' / ' + total + ' (' + pct + '%)';
+  finalPct.textContent = 'You answered ' + score + ' of ' + total + ' correctly.';
+  var msg;
+  if(pct >= 90) msg = 'Excellent work. You have a strong command of medical word building.';
+  else if(pct >= 75) msg = 'Very good. A quick review of the missed items will sharpen your accuracy.';
+  else if(pct >= 50) msg = 'Good effort. Review the explanations below and try again.';
+  else msg = 'Keep practising. Focus on the suffix rules and root meanings, then retry.';
+  finalAdvice.textContent = msg;
+
+  if(wrongAnswers.length === 0){
+    reviewBox.innerHTML = '<div class="perfect">Perfect score. There are no questions to review.</div>';
+  } else {
+    var html = '<h3>Questions to review</h3>';
+    wrongAnswers.forEach(function(w){
+      html += '<div class="revitem">' +
+        '<div class="q">' + w.q + '</div>' +
+        '<div class="ans">Your answer: ' + w.user + '</div>' +
+        '<div class="cor">Correct answer: ' + w.correct + '</div>' +
+        '<div class="why">' + w.why + '</div>' +
+        '</div>';
+    });
+    reviewBox.innerHTML = html;
+  }
+}
+
+document.getElementById('restartBtn').addEventListener('click', function(){
+  current = 0;
+  score = 0;
+  wrongAnswers = [];
+  finalScreen.className = 'final';
+  quizScreen.style.display = 'block';
+  renderQuestion();
+});
+
+var backBtn = document.getElementById('backBtn');
+backBtn.addEventListener('click', function() {
+  var url = window.location.href;
+  var base = url.substring(0, url.lastIndexOf('/') + 1);
+  window.location.href = base + 'index.html';
+});
+
+renderQuestion();
+</script>
+</body>
+</html>
